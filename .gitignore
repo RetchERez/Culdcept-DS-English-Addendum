@@ -1,0 +1,4 @@
+*.nds
+*.sav
+*.dst
+__pycache__/

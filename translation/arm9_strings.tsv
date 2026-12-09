@@ -1,0 +1,115 @@
+# offset	japanese	english   (\n = line break; keep %s/%d and full-width Ｇ/％ as-is)
+0x11bd68	毒	Poison
+0x11bd6c	即死	Instant Death
+0x11bd74	混乱	Confusion
+0x11bd7c	貫通	Penetration
+0x11bd84	後手	Attacks Last
+0x11bd8c	自壊	Self-Destruct
+0x11bd94	模倣	Mimic
+0x11bd9c	遺産	Legacy
+0x11bda4	渇き	Thirst
+0x11bdac	育成	Nurture
+0x11bdb4	激怒	Rage
+0x11bdbc	衰弱	Weaken
+0x11bdc4	変身	Transform
+0x11bdcc	擬態	Disguise
+0x11bdd4	成長	Growth
+0x11bddc	再生	Regeneration
+0x11bde4	毒化	Poison Hit
+0x11bdec	復活	Revival
+0x11bdf4	合体	Union
+0x11bdfc	吸血	Vampirism
+0x11be04	先制	Attacks First
+0x11be0c	睡眠	Sleep
+0x11be14	繁殖	Breed
+0x11be1c	弱打	Weak Hit
+0x11be24	強打	Critical Hit
+0x11be2c	代償	Sacrifice
+0x11be34	抹消	Erase
+0x11be44	魅了	Charm
+0x11be4c	混乱化	Confuse
+0x11be54	マヒ化	Paralyze
+0x11be5c	道連れ	Drag Down
+0x11be64	%s即死	Slay %s
+0x11be6c	2段攻撃	Double Attack
+0x11be74	魔力盗み	Steal Magic
+0x11be80	強制変化	Forced Change
+0x11be8c	属性変化	Attribute Change
+0x11be98	あと%dつ	%d left
+0x11bea4	繁殖した	Bred
+0x11beb0	巻物攻撃	Scroll Attack
+0x11bebc	強制移動	Forced Move
+0x11bec8	土地変性	Land Altered
+0x11bed4	強制停止	Forced Stop
+0x11bee0	援護吸収	Absorb Support
+0x11beec	%sに強打	Critical vs %s
+0x11bef8	%sに弱打	Weak vs %s
+0x11bf04	巻物強打	Scroll Critical
+0x11bf10	呪文効果	Spell Effect
+0x11bf1c	護符拾い	Symbol Pickup
+0x11bf28	土地破壊	Destroy Land
+0x11bf34	死者復活	Raise Dead
+0x11bf40	巻物反射	Scroll Reflection
+0x11bf4c	条件能力	Conditional
+0x11bf58	%sに\n変化	Changed to\n%s
+0x11bf64	%sの\n応援	%s\nBoost
+0x11bf70	飛ばされた	Sent Away
+0x11bf7c	%sを引いた	Drew %s
+0x11bf88	３つの願い	Three Wishes
+0x11bf94	%dＧを得た	Gained %dＧ
+0x11bfa0	能力無効化	Ability Neutralized
+0x11bfac	全回復した	Fully Healed
+0x11bfb8	カード破壊	Card Destroyed
+0x11bfc4	カード取得	Card Obtained
+0x11bfd0	能力値置換	Stats Replaced
+0x11bfdc	能力値変化	Stats Changed
+0x11bfe8	能力値交換	Stats Swapped
+0x11bff4	%sを無効化	Neutralize %s
+0x11c000	%dＧ失った	Lost %dＧ
+0x11c00c	巻物無効化	Neutralize Scrolls
+0x11c018	%sを\n失った	Lost\n%s
+0x11c024	%s\nを引いた	Drew\n%s
+0x11c030	%dＧ奪われた	%dＧ stolen
+0x11c040	%sを発見した	Found %s
+0x11c050	ＨＰドレイン	HP Drain
+0x11c060	ＳＴドレイン	ST Drain
+0x11c070	回復できない	Cannot Heal
+0x11c080	アイテム破壊	Destroy Item
+0x11c090	アイテム盗み	Steal Item
+0x11c0a0	%sに巻物強打	Scroll Crit vs %s
+0x11c0b0	ダメージ吸収	Absorb Damage
+0x11c0c0	ダメージ反射	Reflect Damage
+0x11c0d0	ダメージ変換	Convert Damage
+0x11c0e0	%dＧを奪った	Stole %dＧ
+0x11c0f0	%sを\n奪われた	%s\nwas stolen
+0x11c100	%s\nを発見した	Found\n%s
+0x11c110	基本能力値変化	Base Stats Changed
+0x11c120	手札にもどった	Returned to Hand
+0x11c130	%sを\n破壊された	%s\nwas destroyed
+0x11c140	土地レベルアップ	Land Level Up
+0x11c154	%sの属性になった	Attribute: %s
+0x11c168	%sの種族になった	Race: %s
+0x11c17c	自分にダメージ%d	Self-Damage %d
+0x11c190	敵の配下についた	Joined the Enemy
+0x11c1a4	%sの護符を%d得た	%s Symbols +%d
+0x11c1b8	＊の効果を受けた	Affected by ＊
+0x11c1cc	土地が%sに変化した	Land became %s
+0x11c1e0	無効化できなかった	Not Neutralized
+0x11c1f4	ブックから消滅した	Removed from Book
+0x11c208	「毒」\nの効果を受けた	Affected by\nPoison
+0x11c220	「混乱」\nの効果を受けた	Affected by\nConfusion
+0x11c238	「マヒ」\nの効果を受けた	Affected by\nParalysis
+0x11c250	土地レベルが\n１下がった	Land Level\nDown 1
+0x11c268	「眠り」\nの効果を受けた	Affected by\nSleep
+0x12d584	アデプト	 Adept
+0x12d590	ブレイブ	 Brave
+0x12d59c	マギスター	 Magister
+0x12d5a8	ジェネラル	 General
+0x12d5b4	スクワイア	 Squire
+0x12d5cc	デュエリスト	 Duelist
+0x12d5dc	ジ・アルトラ	The Ultra
+0x12d5ec	ドミネイター	 Dominator
+0x12d5fc	マスターロード	 Master Lord
+0x12d60c	アーチセプター	 Arch Cepter
+0x12d61c	アルティメット	 Ultimate
+0x10b348	の\nNo Land Bonus	's\nNo Land Bonus

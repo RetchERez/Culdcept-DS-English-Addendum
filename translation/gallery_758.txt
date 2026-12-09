@@ -1,0 +1,420 @@
+# Gallery captions (CULDCEPT.DAT entry 758). One block per entry, "== n" header.
+# Line 1 = title (after {0C}), following lines = body (after {0D}).
+# Control codes: {0C} {0D} {18}6+/ are kept as in the original. Blank-line handling follows the original.
+== 0
+{0C}The Traveler's Inn
+{0D}At an inn on the road, a
+Cepter builds a Book and
+ponders the battles of
+tomorrow... and the fate
+awaiting at their end.
+== 1
+{0C}Duel on the Water
+{0D}Against the Nessie
+guarding this land, the
+Cepter summoned a
+Kraken. Which of these
+two water titans will
+prevail?
+== 2
+{0C}A Cry of Victory
+{0D}A dwarf has defeated a
+giant of fire. A victory
+that seems impossible
+can be seized with the
+right mix of items,
+support effects and
+spell attacks.
+== 3
+{0C}Capture Operation
+{0D}A band of lizardmen
+hunts a great beast.
+Apart from humans,
+lizardmen are the most
+thriving humanoids in
+Bablashca.
+== 4
+{0C}Wilderness Traveler
+{0D}Cepters roam in search
+of Cepters stronger than
+they are. Their journey
+of endless battle is a
+lonely one, and every
+eye that follows them is
+hostile.
+== 5
+{0C}Gremlin VS. Gear
+{0D}The "gremlin effect" is
+when a machine that
+worked fine stops dead
+at the worst moment.
+Even on modern Earth,
+gremlins still run
+rampant, especially
+inside computers.
+== 6
+{0C}Battlefield Paladins
+{0D}These holy knights cut
+down their foes without
+mercy. Those who defile
+their god deserve no
+pity. Such is their
+creed.
+== 7
+{0C}Ghoul
+{0D}Just as the explorer of
+the catacombs relaxed,
+the "corpse" opened its
+eyes and drove its claws
+into his chest. To
+ghouls, a paralyzed
+human is better food
+than a dead one.
+== 8
+{0C}Tidal Wave
+{0D}Cards used in battles
+between Cepters often
+threatened the lives of
+innocent people. And so
+the people longed for
+someone to end these
+wars.
+== 9
+{0C}Secret Cult of Dagon
+{0D}Merfolk who worship
+Dagon, ruler of the
+seas. Before his statue
+stands their priest.
+They await the day all
+land sinks beneath the
+waves, and Ryuaid is
+theirs.
+== 10
+{0C}At the Tavern
+{0D}Even in an age of chaos,
+the tavern is a place of
+rest. For Cepters and
+other adventurers, there
+is no better place to
+gather information.
+== 11
+{0C}The Swordsmith
+{0D}In a world of endless
+war, a skilled smith is
+indispensable. Yet he
+does not know that he
+and his weapons are part
+of Culdcept's design.
+== 12
+{0C}Nymph, Water Spirit
+{0D}Beautiful nymphs. But do
+not give in to their
+sweet call. In myth,
+those who do almost
+always meet a tragic
+end.
+== 13
+{0C}March of the Deep
+{0D}Dagon, terror of the
+depths. Kelpies, the
+heart of the water army.
+And countless merfolk.
+To wage the final
+battle, the water Cepter
+set them all loose.
+== 14
+{0C}A Magic Show
+{0D}Many shun Cepters and
+their strange powers as
+bringers of misfortune.
+But children greet them
+with wonder and
+affection, for the
+marvels they show.
+== 15
+{0C}The Shrine
+{0D}A shrine grants great
+power to those who
+worship the gods. He
+kneels before Bistair,
+god of fire, to pledge
+his loyalty.
+== 16
+{0C}Shot Down
+{0D}A warrior who brought
+down the monstrous war
+machine Battle Gear
+Alpha. This world is
+full of creatures never
+seen before.
+== 17
+{0C}The Flame Lord Rises
+{0D}The Flame Lord, king of
+fire. All who see his
+form, cloaked in crimson
+terror, freeze in fear,
+even the very sorcerer
+who summoned him.
+== 18
+{0C}The Maiden Crag
+{0D}Who carved it, no one
+knows, but on Mount Koen
+stands a rock shaped
+like a woman's face. The
+flying creatures worship
+it.
+== 19
+{0C}Goblins
+{0D}Goblins and hobgoblins
+are neutral creatures
+that belong to no
+element. Without
+elemental protection but
+cheap to summon, they
+are a favorite of mages.
+== 20
+{0C}Valkyria
+{0D}They fly from
+battlefield to
+battlefield in search of
+true warriors,
+recruiting fighters to
+stand with the gods for
+the day Baltheus regains
+his power.
+== 21
+{0C}Sabre Claw Escapes
+{0D}The Sabre Claw, a
+creature born of
+sorcerers' experiments.
+The Book of Creation,
+Culdcept, had foretold
+even monsters such as
+this.
+== 22
+{0C}Berserkers
+{0D}They slay their prey and
+set the town ablaze.
+Nothing can stop them
+now. They fight on, even
+if it means wounding
+themselves.
+== 23
+{0C}Fortune Tellers
+{0D}Seers who read the
+future with crystal
+balls and other tools.
+In the age of the Battle
+of Bablashca, they were
+of little note. But one
+day they would become
+vital to the Cepters.
+== 24
+{0C}Dullahan
+{0D}Among all air creatures,
+he has the strength of a
+general. At times he
+even commands armies in
+a Cepter's stead.
+== 25
+{0C}A Warrior's Rest
+{0D}A fighter who barely
+managed to fell an
+invading golem. With no
+land bonus to protect
+them, each battle
+shortens their lives.
+== 26
+{0C}Dragon Slayer
+{0D}The last thing the
+dragon saw, sure of its
+victory, was the Dragon
+Slayer, a dragon-killing
+blade that suddenly
+appeared in its enemy's
+hand.
+== 27
+{0C}Victory Feast
+{0D}The Cepter they serve
+has won the battle. The
+victory feast went on
+until dawn.
+== 28
+{0C}Support
+{0D}Pirates and bandits may
+look weak, but their
+special ability
+"Support" lets them
+borrow the strength of
+other creatures to raise
+their own stats.
+== 29
+{0C}Dragonoids
+{0D}Unlike other dragons,
+dragonoids can use any
+item. Their kind is
+highly intelligent and
+has built a civilization
+of its own.
+== 30
+{0C}Legion of the Undead
+{0D}If you visit Bablashca,
+try a graveyard at
+midnight. You will see
+the dead, cursed never
+to rest, wandering in
+torment and eternal
+thirst.
+== 31
+{0C}Wyvern Squadron
+{0D}The wyvern is the
+fastest flier in
+Bablashca. Whoever can
+ride one could build the
+strongest unit of all.
+(No one has yet
+succeeded.)
+== 32
+{0C}War Machines
+{0D}Culdra foresaw even
+mankind's future
+technology and wrote it
+into Culdcept. So when
+Culdcept fell into human
+hands, mages had to
+fight unknown machine
+life.
+== 33
+{0C}Arm Wrestling
+{0D}A creature's strength is
+not measured by ST and
+HP alone. Many of them
+have powerful special
+abilities as well.
+== 34
+{0C}Ninja
+{0D}High ST and HP, Attacks
+First, and Scroll
+Critical Hit. The ninja
+is the star of the
+neutral creatures.
+== 35
+{0C}Dragonkind
+{0D}Of all the races,
+dragons hold especially
+great power. A battle
+between dragons is a
+terrible sight.
+== 36
+{0C}Mutation
+{0D}"Mutation" is a spell
+that adds 20 to MHP. A
+powerful spell, but its
+unexpected side effects
+make it hard on whoever
+receives it.
+== 37
+{0C}Wraith, Death Envoy
+{0D}It is said nearly all
+who meet a wraith meet
+their death. And once
+its task is done, the
+wraith itself vanishes
+too.
+== 38
+{0C}Kraken Attack
+{0D}Ships sailing out from
+Bablashca were often
+attacked by this giant
+monster. That is why the
+sea charts of Ryuaid
+remain unfinished to
+this day.
+== 39
+{0C}Creature Gathering
+{0D}Creatures usually get
+called scary or gross,
+but look closely and
+they're actually pretty
+cute!
+== 40
+{0C}Bonus
+{0D}
+Poppokopo～!
+{18}6+/(I'm the last picture
+in the gallery, poko.
+Please play Culdcept for
+a long, long time, poko!
+Thanks, poko!)
+== 41
+{0C}Opening
+{0D}{0C}
+Though the gods are with
+us, why does strife
+never cease?
+{18}6+/What is it that the gods
+ask of us?
+== 42
+{0C}Prologue
+{0D}{0C}In the raging storm of
+war, a young man
+will appear.
+{18}6+/To you I shall tell
+of the long journey
+that young man
+will travel.
+== 43
+{0C}Ending
+{0D}{0C}If the universe turns
+in an endless cycle
+by Culdcept's will,
+will new Cepters
+and a new universe
+be born once more?
+== 44
+{0C}Staff
+{0D}
+{0C}Staff Credits
+== 45
+{0C}God of Fire
+{0D}{0C}Fire has a fierce nature
+that burns away even
+the mightiest foe.
+{18}6+/Those who wield fire
+must take care that its
+terrible power does not
+reach their own allies.
+== 46
+{0C}God of Water
+{0D}{0C}Flowing water engulfs
+and deflects even a
+fierce warrior's blow.
+{18}6+/Gentle by nature, those
+who wield water must not
+face the enemy without
+the means to crush them.
+== 47
+{0C}God of Earth
+{0D}{0C}Those born of the earth
+have sturdy bodies
+and many friends.
+{18}6+/Wielders of earth must
+never leave them alone.
+{18}6+/With many friends, they
+show their true worth.
+== 48
+{0C}God of Air
+{0D}{0C}Air, on great wings,
+overcomes foes swiftly.
+{18}6+/Those who wield air will
+never become champions
+without learning the art
+of defense they lack.
+== 49
+{0C}Culdcept
+{0D}{0C}
+The shattered Book
+of Creation is one again,
+and the Creator's will
+passes to the one
+who holds it.

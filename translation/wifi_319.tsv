@@ -1,0 +1,10 @@
+# offset	english (must fit the original slot; {xx} = control byte)
+0x6b	{03}Could not access the Wi-Fi\nbattle settings.\n{08}{02}{18}4+/If you continue:\n{18}2+/・[Download] is unavailable\n{18}2+/・[Anyone] will only match\n　you with others who also\n　cannot access the settings.\n{08}{02}If this seems temporary,\ntry reconnecting to Wi-Fi.\n
+0x191	{03}{10}'Beginner
+0x1a5	　Anyone　　Floor Rules　　"Beginner"
+0x39d	{03}{10}'Normal
+0x3b1	　Anyone　　Floor Rules　　"Normal"
+0x59a	Beginner
+0x5a3	Beginner floor.\nLocked once your\npoints get high.
+0x5d7	Normal
+0x5e0	Normal floor.\nPlay for fun!

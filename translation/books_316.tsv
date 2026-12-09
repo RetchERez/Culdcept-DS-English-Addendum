@@ -1,0 +1,34 @@
+# deck	name (<=12 bytes; starters <=7 so "50 C" keeps its gap)	description (<=48 bytes, starter decks only)	leading spaces per line (measured in-game)
+0	Mix WA	Balanced, many abilities.	0,2
+1	Wall WE	Defensive. For veterans.	0,3
+2	Rush FA	Offensive. For veterans.	0,3
+3	Core FE	Balanced, high base stats.	0,2
+4	Wanderer
+5	Sword&Queen
+6	Ruling Fist
+7	Revenge Oath
+8	Many Humans
+9	Defend W/E
+10	Hail Animals
+11	Attack F/A
+12	Desert Wind
+13	Majesty
+14	Snow Weave
+15	Green Mitts
+16	Organic Farm
+17	My Flowerbed
+18	Fast Growth
+19	Fire of Ruin
+20	Sage's Lore
+21	Lava Power
+22	Forest Power
+23	The Beauties
+24	Dark Heralds
+25	Dark Cult
+26	The Faithful
+27	Sealing God
+28	Rebel God
+29	First Wave
+30	Impermanence
+31	Top Disciple
+32	One Power

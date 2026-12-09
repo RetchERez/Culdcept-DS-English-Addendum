@@ -1,0 +1,30 @@
+# Story Mode prologue (DAT 915, SCEN). One line per texture slot, 256x16 each, centred.
+# Slot 1 is the first line again, drawn right-aligned (it slides in from the right).
+Long ago,
+Long ago,
+there was Bablashca, a land where Culdra,
+the Chief God, warred with Baltheus.
+There, the last creatures Culdra made,
+the beings called “humans,”
+flourished and prospered.
+But even their prosperity
+was destined to meet a crisis.
+It began when the small, card-like stone
+tablets unearthed across the land
+were found to be fragments of “Culdcept,”
+the Book of Creation and Destruction.
+“Culdcept grants
+the one who masters it
+infinite power.”
+So it was written in
+the ancient myths of Ryuaid.
+The Cepters, who could
+wield the cards at will,
+sought the fragments of “Culdcept”
+and, to gather them,
+spread battle to every corner
+of the continent.
+Amid the raging storm of war,
+a lone young man would appear.
+Let us now tell the tale of
+the long journey that youth would take.

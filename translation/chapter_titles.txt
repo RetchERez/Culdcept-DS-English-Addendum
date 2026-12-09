@@ -1,0 +1,11 @@
+# Story Mode chapter title cards (DAT 185). "heading|title"
+Chapter One|Nemesis
+Chapter Two|The Journey Begins
+Chapter Three|The Search
+Chapter Four|The Ambitious One
+Chapter Five|Into the Unknown
+Chapter Six|Shadow of the Soul
+Chapter Seven|Seeking Answers
+Chapter Eight|Inescapable Fate
+Chapter Nine|Dark Clouds
+Chapter Ten|The God of Restraint

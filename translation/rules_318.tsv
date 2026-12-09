@@ -1,0 +1,14 @@
+# record	name (<=16 bytes)	description (<=62 bytes)	leading spaces per line (measured in-game)
+0	No Limits	No restrictions	1
+1	No E	Extra cards banned	0,4
+2	R x2, No E	Rares: max 2 each, Extras banned	0,0,4
+3	No R/E	Rare and Extra cards banned	0,2
+4	N Only	Normal cards only	0,4
+5	N/S/R x2	Normal, Strange, Rare: max 2 each	0,0
+6	All x1	Every card: max 1 copy each	0,3
+7	12 Spells	Max 12 Spell cards in total	0,0
+8	10 Rares	Max 10 Rare cards in total	0,0
+9	Neutral Only	Creatures: Neutral only	0,2
+10	Fire VS. Water	Creatures: Fire and Water only	0,0
+11	Air VS. Earth	Creatures: Air and Earth only	0,0
+12	Peaceful World	"Easy" cards only?	0,6
