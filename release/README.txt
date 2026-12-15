@@ -1,7 +1,7 @@
-Culdcept DS - Translation Addendum v1.2 (for the Culdcept DS Open Translation)
+Culdcept DS - Translation Addendum v1.3 (for the Culdcept DS Open Translation)
 =============================================================================
 
-WHAT'S NEW IN v1.2
+WHAT'S NEW IN v1.3
 ------------------
 * Fixed the crash when looking at a card on the Prize screen after a match
   (red "Data Abort" screen on 3DS / TWiLight Menu++, garbled sprite in
@@ -90,13 +90,13 @@ Text
 HOW TO PATCH
 ------------
 1. Patch a clean Japanese ROM with theli's English patch (#2579).
-2. Apply CuldceptDS_Addendum_v1.2.xdelta to that English ROM with xdelta3,
+2. Apply CuldceptDS_Addendum_v1.3.xdelta to that English ROM with xdelta3,
    xdelta UI or Delta Patcher.
    Important: the input must be the English-patched ROM, not the Japanese
    one. Applied to the Japanese ROM the result will not boot. Check the
    hashes below if your patcher does not.
-   Already on v1.1? Apply CuldceptDS_Addendum_v1.1_to_v1.2.xdelta to your
-   v1.1 ROM. Already on v1.0? Apply CuldceptDS_Addendum_v1.0_to_v1.2.xdelta
+   Already on v1.1? Apply CuldceptDS_Addendum_v1.1_to_v1.3.xdelta to your
+   v1.1 ROM. Already on v1.0? Apply CuldceptDS_Addendum_v1.0_to_v1.3.xdelta
    to your v1.0 ROM.
 
 ROMs:
@@ -107,7 +107,7 @@ ROMs:
                      66,865,724 bytes  CRC32 2B23C97F
                      MD5  b25f48238c7378c5d7d24358be223c91
                      SHA1 2a948595b44e535a2eb12c5750e43c528708cd3c
-  Addendum v1.2 (result)
+  Addendum v1.3 (result)
                      66,901,052 bytes  CRC32 A7A3837A
                      MD5  e2c825e9f609eb21bae3a34e2f2ed691
                      SHA1 781f880feda0f737c6fb3ba569b9e2edf7d721ae
@@ -143,14 +143,14 @@ info; Wireless Play; Wi-Fi; Profile and name entry; Save; End), all manual
 pages, and the ending subtitles (timing and skip). The game data was also
 searched end to end, including nested and compressed files, for any remaining
 displayed Japanese.
-v1.2 was tested in DeSmuME from a fresh boot: story battle 1 played and won,
+v1.3 was tested in DeSmuME from a fresh boot: story battle 1 played and won,
 the GOAL REACHED banner, the Result screen, both Analysis pages, and the Prize
 screen with every reward card opened (card art, creature figure and "Illus."
 plate all correct, no bad sprite lookups); then both Cepter panels, both Record
 statistics pages, the Gallery, and a Free Play match with the round countdown
 and FINISH banners. The same Prize-screen test reproduces the fault on v1.0 and
 v1.1 and is clean on the original English patch.
-v1.2 changes 15 game files against v1.1 and no code. All 15 were seen drawn by
+v1.3 changes 15 game files against v1.1 and no code. All 15 were seen drawn by
 the game itself. Four that normal play could not reach (OUT OF MAGIC, the two
 Sudden Death banners, and a multiplayer Book table) and one banner for a map
 not yet unlocked were shown by pointing the game at them in emulator memory.

@@ -1,22 +1,22 @@
-# Culdcept DS – Translation Addendum v1.2
+# Culdcept DS – Translation Addendum v1.3
 
 An addendum to theli's Culdcept DS Open Translation v1.0 (romhacking.net #2579). It translates the Japanese the original patch left behind and tidies text and alignment. All credit for the original translation goes to theli.
 
 ## Download
 
-**[CuldceptDS_Addendum_v1.2.zip](release/CuldceptDS_Addendum_v1.2.zip)** (latest). It contains:
-- `CuldceptDS_Addendum_v1.2.xdelta`: apply to a ROM patched with theli's English patch (not to the Japanese ROM).
-- `CuldceptDS_Addendum_v1.1_to_v1.2.xdelta`: apply to your v1.1 ROM.
-- `CuldceptDS_Addendum_v1.0_to_v1.2.xdelta`: apply to your v1.0 ROM.
+**[CuldceptDS_Addendum_v1.3.zip](release/CuldceptDS_Addendum_v1.3.zip)** (latest). It contains:
+- `CuldceptDS_Addendum_v1.3.xdelta`: apply to a ROM patched with theli's English patch (not to the Japanese ROM).
+- `CuldceptDS_Addendum_v1.1_to_v1.3.xdelta`: apply to your v1.1 ROM.
+- `CuldceptDS_Addendum_v1.0_to_v1.3.xdelta`: apply to your v1.0 ROM.
 - `README.txt`: instructions and ROM hashes.
 
 Patch with xdelta UI, Delta Patcher or xdelta3. Saves carry over. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ![Gameplay](release/gameplay.gif)
 
-## v1.2
+## v1.3
 
-Fixes the crash when looking at a card on the Prize screen after a match (red "Data Abort" screen on 3DS / TWiLight Menu++, a garbled sprite in emulators). The English Book editor buttons made the first blob of container entry 85 larger, which moved the blobs after it off their 4-byte alignment; the card viewer reads one of them in place for the "Illus." plate. `tools/nest_repack.py` now keeps every blob's offset modulo 4, and `tools/check_align.py` checks all repacked containers (entries 142 and 263 had the same fault). Details in `docs/v1.2_notes.md`.
+Fixes the crash when looking at a card on the Prize screen after a match (red "Data Abort" screen on 3DS / TWiLight Menu++, a garbled sprite in emulators). The English Book editor buttons made the first blob of container entry 85 larger, which moved the blobs after it off their 4-byte alignment; the card viewer reads one of them in place for the "Illus." plate. `tools/nest_repack.py` now keeps every blob's offset modulo 4, and `tools/check_align.py` checks all repacked containers (entries 142 and 263 had the same fault). Details in `docs/v1.3_notes.md`.
 
 Also translated: the match banners (GOAL REACHED, OUT OF MAGIC, SUDDEN DEATH, FINISH, rounds-left countdown), the post-match Analysis tables, the Cepter statistics tables and the second Cepter info panel.
 
@@ -35,12 +35,12 @@ Fixed the crash after the first story battle. v1.0's English map area names left
 
 ## Files
 
-- `release/CuldceptDS_Addendum_v1.2.zip`: the patches and player README. Hashes are in `release/README.txt`.
+- `release/CuldceptDS_Addendum_v1.3.zip`: the patches and player README. Hashes are in `release/README.txt`.
 - `release/screenshots/`: 16 in-game screenshots at native size (256x384).
 - `release/gameplay.gif`: 12 seconds of gameplay at native size.
 - `translation/`: English text used for the new graphics and strings.
 - `tools/`: the Python tools that unpack, edit and rebuild the game data. `tools/rebuild.sh` documents the build order.
-- `docs/plan.md`: research notes and the project log. `docs/v1.1_plan.md` and `docs/v1.2_notes.md`: the crash analyses and fixes.
+- `docs/plan.md`: research notes and the project log. `docs/v1.1_plan.md` and `docs/v1.3_notes.md`: the crash analyses and fixes.
 
 No ROM data is stored here. Rebuilding needs your own Japanese ROM and the original English patch.
 
