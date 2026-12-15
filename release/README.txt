@@ -13,7 +13,7 @@ WHAT'S NEW IN v1.3
   banner, the Gallery buttons) are fixed too.
 * More Japanese graphics translated:
   - match banners: GOAL REACHED, OUT OF MAGIC, SUDDEN DEATH, FINISH and the
-    "LAST n ROUNDS" / "FINAL ROUNDS" countdown;
+    "LAST n ROUNDS" / "FINAL ROUND" countdown;
   - the post-match Analysis tables;
   - the Cepter statistics tables (Item / Max / Avg / Min);
   - the second Cepter info panel (Points / Title / Type / Games / Last).
@@ -117,9 +117,9 @@ ROMs:
                      MD5  b25f48238c7378c5d7d24358be223c91
                      SHA1 2a948595b44e535a2eb12c5750e43c528708cd3c
   Addendum v1.3 (result)
-                     66,901,052 bytes  CRC32 A7A3837A
-                     MD5  e2c825e9f609eb21bae3a34e2f2ed691
-                     SHA1 781f880feda0f737c6fb3ba569b9e2edf7d721ae
+                     66,901,052 bytes  CRC32 DCE88356
+                     MD5  a986ece11705ccb55f66853ce6351105
+                     SHA1 7d99c122c5ada1e27cd4e7bc14525fc203be9f38
   Addendum v1.1 (input for the v1.1 upgrade patch only)
                      66,896,444 bytes  CRC32 BBA624EA
                      MD5  0a32baf68f6098b1b857801008556dd0

@@ -5,7 +5,7 @@ The Japanese lettering is inpainted out of the stone panel and English is drawn 
 using only the banner's own palette, so the entry size and layout do not change.
 Entries 556 (Sudden Death start, 208x32) and 559 (rounds-left atlas, 240x64) are 8-bit alpha
 textures with a 32-colour ramp: index 2 is the white core, 14..3 the glow fading outwards, 1 is empty
-(the alpha bits follow the index). 559 is drawn as [word] digit [word]; the digits are kept.
+(the alpha bits follow the index). 559 is drawn as [word] digit [word]; the digits are kept (see final_round).
 usage: result_banners.py work_dir [preview.png]"""
 import sys,os,struct
 import numpy as np,cv2
@@ -61,13 +61,22 @@ def glow_text(d,o,w,h,items):
     for v in np.unique(a): amap.setdefault(int(v)&31,int(v)>>5)
     for i in range(32): amap.setdefault(i,0)
     core=np.zeros((h,w),np.uint8);clear=np.zeros((h,w),bool)
-    for x0,x1,y0,y1,text in items:
-        clear[0:32, max(0,x0-9):min(w,x1+10)]=True      # lettering lives in the top 32 rows
-        for size in range(40,6,-1):
-            f=ImageFont.truetype(FB,size*4);l,t,r,b=f.getbbox(text)
-            if (r-l)/4<=x1-x0+1 and (b-t)/4<=y1-y0+1: break
-        big=Image.new('L',(w*4,h*4),0)
-        ImageDraw.Draw(big).text(((x0+x1+1)*2-(l+r)/2,(y0+y1+1)*2-(t+b)/2),text,font=f,fill=255)
+    sizes={}
+    for x0,x1,y0,y1,text,*like in items:
+        band=slice(0,32) if y1<32 else slice(32,64)      # one row of lettering per 32-pixel band
+        clear[band, max(0,x0-9):min(w,x1+10)]=True
+        if like:      # same type size as an earlier item, left-aligned at x0 on that item's baseline
+            f=ImageFont.truetype(FB,sizes[like[0]]*4);l,t,r,b=f.getbbox(like[0]);l2,_,r2,_=f.getbbox(text)
+            big=Image.new('L',(w*4,h*4),0)
+            ImageDraw.Draw(big).text((x0*4-l2,(y0+y1+1)*2-(t+b)/2),text,font=f,fill=255)
+            assert x0+(r2-l2)/4+9<=w
+        else:
+            for size in range(40,6,-1):
+                f=ImageFont.truetype(FB,size*4);l,t,r,b=f.getbbox(text)
+                if (r-l)/4<=x1-x0+1 and (b-t)/4<=y1-y0+1: break
+            sizes[text]=size
+            big=Image.new('L',(w*4,h*4),0)
+            ImageDraw.Draw(big).text(((x0+x1+1)*2-(l+r)/2,(y0+y1+1)*2-(t+b)/2),text,font=f,fill=255)
         core|=(np.asarray(big.resize((w,h),Image.LANCZOS))>110).astype(np.uint8)
     dist=cv2.distanceTransform(1-core,cv2.DIST_L2,5)
     idx=np.ones((h,w),np.uint8)
@@ -80,14 +89,42 @@ def glow_text(d,o,w,h,items):
     al=(a>>5)[...,None]/7.0;im=(P[a&31]*al+np.array([20,30,70],np.float32)*(1-al)).astype(np.uint8)
     return bytes(nd),Image.fromarray(im)
 GLOW={556:(0x418,208,32,[(8,193,5,26,'SUDDEN DEATH!')]),
-      559:(0x15a8,240,64,[(8,56,8,24,'FINAL'),(70,112,8,24,'LAST'),(149,233,8,24,'ROUNDS')])}
+      559:(0x15a8,240,64,[(8,56,8,24,'FINAL'),(70,112,8,24,'LAST'),(149,233,8,24,'ROUNDS'),(149,233,40,56,'ROUND','ROUNDS')])}
+def final_round(d):
+    """559: give the last-round banner its own word. The countdown is drawn as [LAST][digit][ROUNDS]
+    (node S_Lastxround_0) and the last round as [FINAL][ROUNDS] (node S_Lastxround_5), both using the
+    same right-hand piece. Here the digit cells move 28 px left (the unused "1" goes), which frees
+    x 144..240 of the lower band for a second piece, and node _5's right quad is pointed at it.
+    Mesh records are (vertex index, u*4, v*16) u16 triples after a 0xfffc strip marker."""
+    d=bytearray(d);o=0x15a8+64;W,H,SH=240,64,28
+    a=np.frombuffer(bytes(d[o:o+W*H]),np.uint8).reshape(H,W).copy();empty=a[40,0]
+    row=a[32:64].copy();a[32:64]=empty;a[32:64,30-SH:162-SH]=row[:,30:162];d[o:o+W*H]=a.tobytes()
+    def recs(p,n): return [(p+6*k,)+struct.unpack_from('<3H',d,p+6*k) for k in range(n)]
+    names=[m for m in range(0,0x15a8) if d[m:m+13]==b'S_Lastxround_']
+    node={chr(d[m+13]):m for m in names}
+    for k,u0 in zip('1234',(0x78,0xf4,0x176,0x1f3)):          # digit cells 5,4,3,2
+        p=d.index(b'\x01\x40\xfc\xff',node[k])+4;r=recs(p,4)
+        assert [x[2] for x in r]==[u0,u0+0x90,u0,u0+0x90],(k,r)
+        for q,i,u,v in r: struct.pack_into('<H',d,q+2,u-SH*4)
+    p=d.index(b'\x02\x40\xfc\xff',node['5'])+4;r=recs(p,4);assert [x[2] for x in r]==[0,0xfe,0,0xfe]
+    p+=24;assert d[p:p+2]==b'\xfc\xff';r=recs(p+2,4)
+    assert [x[1:] for x in r]==[(3,0x240,0),(5,0x3c0,0),(2,0x240,0x200),(4,0x3c0,0x200)],r
+    for q,i,u,v in r: struct.pack_into('<H',d,q+4,v+0x200)    # lower band
+    # FINAL ROUND is one letter shorter than the quad pair: recentre node _5 (16 units per pixel)
+    f=ImageFont.truetype(FB,40);shift=round((f.getlength('ROUNDS')-f.getlength('ROUND'))/f.getlength('ROUNDS')*85/2)*16
+    v=d.index(b'\x29\x04\x25\x00\x00\x00\x06\x00',node['5'])+8
+    xs=[struct.unpack_from('<h',d,v+12*k)[0] for k in range(6)];assert xs==[-1280,-1280,-256,-256,1280,1280],xs
+    for k,x in enumerate(xs): struct.pack_into('<h',d,v+12*k,x+shift)
+    return bytes(d)
 def main(w,prev=None):
     ims=[]
     for n,t in TEXT.items():
         d=open(f'{w}/dat_eng/{n:04d}.bin','rb').read();nd,im=banner(d,t);assert len(nd)==len(d)
         open(f'{w}/build/dat/{n:04d}.bin','wb').write(nd);ims.append(im)
     for n,(o,tw,th,items) in GLOW.items():
-        d=open(f'{w}/dat_eng/{n:04d}.bin','rb').read();nd,im=glow_text(d,o,tw,th,items);assert len(nd)==len(d)
+        d=open(f'{w}/dat_eng/{n:04d}.bin','rb').read()
+        if n==559: d=final_round(d)
+        nd,im=glow_text(d,o,tw,th,items);assert len(nd)==len(d)
         open(f'{w}/build/dat/{n:04d}.bin','wb').write(nd);ims.append(im)
     print('result banners:',', '.join('%d "%s"'%kv for kv in TEXT.items()))
     if prev:
