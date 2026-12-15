@@ -29,7 +29,7 @@ python3 $T/result_banners.py .
 python3 $T/stats_panels.py .
 # Manual pages, Cepter panel, Rules panel, ARM9 strings and text entries
 # (316 crests/books, 318, 319, 758 gallery via text_build.py) are
-# already in build/ (see ../docs/plan.md for the tools that made them).
+# already in build/ (see ../culdcept_ds_addendum_plan.md for the tools that made them).
 python3 $T/build_rom.py . culdcept_ds_v1.2.nds
 # Fail if any replaced entry has offset tables that lost their 4-byte alignment (v1.0 and v1.1 bugs)
 python3 $T/check_align.py . culdcept_ds_v1.2.nds

@@ -8,7 +8,7 @@ from PIL import Image
 HD,HI,HS,HB=0xd,7,4,0xb      # header fill / ink / shadow / lower border
 LF,LI,LS=0xc,4,0xb           # label fill / ink / shadow
 PAGES={125:(['Magic at End','Tolls Received','Tolls Paid'],[['MP','Land','Sym'],['No.','Max','Total'],['No.','Max','Total']]),
-       126:(['Battles (Attacking)','Battles (Defending)','Other'],[['No.','Won',None],['No.','Won',None],['Spell','Land','Laps']])}
+       126:(['Attacking','Defending','Other'],[['No.','Won',None],['No.','Won',None],['Spell','Land','Laps']])}
 def draw(img,mk,x,y,ink,shadow,ok):
     h,w=mk.shape
     for dy in range(h):
@@ -38,7 +38,9 @@ def page(d,heads,labels):
             while img[b+1,10]==LF: b+=1
             cap=min(h,7)                       # centre the cap height, let descenders hang
             draw(img,mk,6+(27-w)//2,a+(b-a+1-cap)//2,LI,LF,(LF,))
-    nd,n,o=T.encode(d,img);return nd,img,pal,n,o
+    nd,n,o=T.encode(d,img)
+    assert n<=o,'more tiles than the original (%d > %d): the game loads them into a fixed VRAM slot'%(n,o)
+    return nd,img,pal,n,o
 def main(w):
     prev=[]
     for n,(heads,labels) in PAGES.items():

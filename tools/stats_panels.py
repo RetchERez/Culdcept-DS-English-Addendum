@@ -44,7 +44,7 @@ def stat_table(d,rows):
         if l: blit(img,tm(l),11,y,1)
         if r: mk=tm(r);blit(img,mk,93-mk.shape[1],y,1)
         w=(tm(l).shape[1] if l else 0)+(tm(r).shape[1] if r else 0);assert w<=80,(l,r,w)
-    return T.encode(d,img)[0],img,pal
+    return enc(d,img),img,pal
 def cepter_panel(d):
     img,pal,ent=T.render(d);img=img.copy()
     rr=runs(img[:,5]==6);assert len(rr)==len(PL.LABELS),rr
@@ -58,21 +58,25 @@ def cepter_panel(d):
                     for dx,ch in enumerate(row):
                         if ch=='#': img[y+dy,x+dx]=3
             x+=PL.glyph_w(c)+1
-    return T.encode(d,img)[0],img,pal
+    return enc(d,img),img,pal
 def analysis3(d):
     img,pal,ent=T.render(d);img=img.copy()
-    for y0,s in ((4,'Book Name'),(28,'Ratio'),(77,'Types / Cards')):
+    for y0,s,dx in ((4,'Book',-3),(28,'Ratio',-3),(77,'Types / Cards',1)):   # dx: keeps the tile count within the original
         band=img[y0:y0+9,8:248];band[np.isin(band,[2,1])]=9
         row=img[y0+9,8:248];row[row==1]=8
         mk=tm(s,9,True);h,w=mk.shape
-        blit(img,mk,128-w//2,y0+1+(7-min(h,7))//2,2,1,9)
-    return T.encode(d,img)[0],img,pal
+        blit(img,mk,128-w//2+dx,y0+1+(7-min(h,7))//2,2,1,9)
+    return enc(d,img),img,pal
 JOBS={109:lambda d:stat_table(d,[('At End','Total'),('','Magic'),('','Land'),('','Symbols'),
                                  ('Tolls In','Count'),('','Magic'),('','Total'),
                                  ('Tolls Paid','Count'),('','Magic'),('','Total')]),
       110:lambda d:stat_table(d,[('Attack','Count'),('','Won'),('Defense','Count'),('','Won'),
                                  ('Spells Used',''),('Lands',''),('Laps','')]),
       116:cepter_panel,127:analysis3}
+def enc(d,img):
+    nd,n,o=T.encode(d,img)
+    assert n<=o,'more tiles than the original (%d > %d): the game loads them into a fixed VRAM slot'%(n,o)
+    return nd
 def main(w,prev=None):
     ims=[]
     for n,fn in JOBS.items():

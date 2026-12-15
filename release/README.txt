@@ -14,7 +14,7 @@ WHAT'S NEW IN v1.2
 * More Japanese graphics translated:
   - match banners: GOAL REACHED, OUT OF MAGIC, SUDDEN DEATH, FINISH and the
     "LAST n ROUNDS" / "FINAL ROUNDS" countdown;
-  - the post-match Analysis tables (all three pages);
+  - the post-match Analysis tables;
   - the Cepter statistics tables (Item / Max / Avg / Min);
   - the second Cepter info panel (Points / Title / Type / Games / Last).
 * Saves from v1.0, v1.1 and the original English patch keep working.
@@ -108,9 +108,9 @@ ROMs:
                      MD5  b25f48238c7378c5d7d24358be223c91
                      SHA1 2a948595b44e535a2eb12c5750e43c528708cd3c
   Addendum v1.2 (result)
-                     66,901,564 bytes  CRC32 19122678
-                     MD5  084c2fe97047df2ddd48c04d4318c650
-                     SHA1 eedc6caed38fc03bcc3b80732f73efb39d7b9151
+                     66,901,052 bytes  CRC32 A7A3837A
+                     MD5  e2c825e9f609eb21bae3a34e2f2ed691
+                     SHA1 781f880feda0f737c6fb3ba569b9e2edf7d721ae
   Addendum v1.1 (input for the v1.1 upgrade patch only)
                      66,896,444 bytes  CRC32 BBA624EA
                      MD5  0a32baf68f6098b1b857801008556dd0
@@ -143,12 +143,14 @@ info; Wireless Play; Wi-Fi; Profile and name entry; Save; End), all manual
 pages, and the ending subtitles (timing and skip). The game data was also
 searched end to end, including nested and compressed files, for any remaining
 displayed Japanese.
-v1.2 was tested in DeSmuME from a fresh boot: story battles 1 and 2 played and
-won, the GOAL REACHED banner, the Analysis page, and the Prize screen with every
-reward card opened (card art, creature figure and "Illus." plate all correct, no
-bad sprite lookups). The same Prize-screen test reproduces the fault on v1.0 and
-v1.1 and is clean on the original English patch. The countdown and Sudden Death
-banners and the statistics tables were checked as images, not in a match.
+v1.2 was tested in DeSmuME from a fresh boot: story battle 1 played and won,
+the GOAL REACHED banner, the Result screen, both Analysis pages, and the Prize
+screen with every reward card opened (card art, creature figure and "Illus."
+plate all correct, no bad sprite lookups); then both Cepter panels, both Record
+statistics pages, the Gallery, and a Free Play match with the round countdown
+and FINISH banners. The same Prize-screen test reproduces the fault on v1.0 and
+v1.1 and is clean on the original English patch. The OUT OF MAGIC and Sudden
+Death banners were checked as images only, not in a match.
 A test on 3DS, DSi, flashcart or melonDS is still welcome.
 
 CREDITS

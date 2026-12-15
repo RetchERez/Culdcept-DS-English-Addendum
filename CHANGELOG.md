@@ -5,7 +5,7 @@
 - **Fixed:** the crash when looking at a card on the Prize screen after a match (red "Data Abort" screen on 3DS / TWiLight Menu++, a garbled sprite in emulators). Repacking container entry 85 with the larger English Book editor buttons moved the blobs after it off their 4-byte alignment, and the card viewer reads one of them in place. Reported by semeion.
 - **Fixed:** the same misalignment in entries 142 (a map banner container) and 263 (Gallery buttons).
 - `tools/nest_repack.py` keeps every blob's offset modulo 4; `tools/check_align.py` now checks every repacked container.
-- **Translated:** match banners (GOAL REACHED, OUT OF MAGIC, SUDDEN DEATH, FINISH, LAST n ROUNDS / FINAL ROUNDS), the three post-match Analysis tables, the Cepter statistics tables, and the second Cepter info panel.
+- **Translated:** match banners (GOAL REACHED, OUT OF MAGIC, SUDDEN DEATH, FINISH, LAST n ROUNDS / FINAL ROUNDS), the post-match Analysis tables, the Cepter statistics tables, and the second Cepter info panel.
 - Added v1.0 → v1.2 and v1.1 → v1.2 upgrade patches. Saves keep working.
 
 ## v1.1 (2026-12-15)
