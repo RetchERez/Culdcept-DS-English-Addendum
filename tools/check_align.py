@@ -6,7 +6,7 @@ moves off a 4-byte boundary makes the game read wrong offsets (v1.0 crash after 
 first story battle, entry 164). Exits 1 if any entry gets a new misalignment."""
 import sys,os,struct
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import ndsfs,culddat,culdcomp,nest_extract
+import ndsfs,culddat,culdcomp,nest_extract,nest_repack
 
 def dat(p):
     d=open(p,'rb').read();h,fat,names=ndsfs.parse(d)
@@ -30,6 +30,8 @@ def main(w,rom):
     A=dat(f'{w}/eng.nds');B=dat(rom);ea=culddat.entries(A);eb=culddat.entries(B);fails=[]
     if len(ea)!=len(eb): fails.append('entry count %d -> %d'%(len(ea),len(eb)))
     fails+=['entry %d starts unaligned'%i for i,(o,s) in enumerate(eb) if o%4]
+    import glob
+    nested={int(os.path.basename(f)[:4]) for f in glob.glob(f'{w}/build/nest/*.bin')}
     checked=0
     for i,((oa,sa),(ob,sb)) in enumerate(zip(ea,eb)):
         ra=A[oa:oa+sa];rb=B[ob:ob+sb]
@@ -39,9 +41,15 @@ def main(w,rom):
             ma,mb=misaligned(x),misaligned(y)
             if ma is not None and mb is not None and mb>ma:
                 fails.append('entry %d %s offset table: %d unaligned offsets (original %d)'%(i,kind,mb,ma))
-        sa_=nest_extract.subs(A,ea,i) or [];sb_=nest_extract.subs(B,eb,i) or []
-        if sum(1 for o,_ in sb_ if o%4)>sum(1 for o,_ in sa_ if o%4):
-            fails.append('entry %d nest sub-entries newly unaligned'%i)
+        # containers: every blob must keep its original offset modulo 4 (some are read in place)
+        try: la,lb=nest_repack.layout(ra)[0],nest_repack.layout(rb)[0]
+        except Exception: la=lb=None
+        if la and lb:
+            if len(la)!=len(lb):
+                if i in nested: fails.append('entry %d container blob count %d -> %d'%(i,len(la),len(lb)))
+            else:
+                bad=[k for k,(x,y) in enumerate(zip(la,lb)) if x%4!=y%4]
+                if bad: fails.append('entry %d container blobs moved off their alignment: %s'%(i,bad))
     for f in fails: print('ALIGN FAIL:',f)
     print('alignment check: %d replaced entries, %s'%(checked,'FAILED' if fails else 'ok'))
     return 1 if fails else 0

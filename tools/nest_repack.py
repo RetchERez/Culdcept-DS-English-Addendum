@@ -22,6 +22,9 @@ def repack(raw,new):
     st,(h0,h1)=layout(raw);ends=st[1:]+[len(raw)]
     out=bytearray(raw[:st[0]]);mp={}
     for k,(a,b) in enumerate(zip(st,ends)):
+        # Some blobs are read in place with 16/32-bit loads, so every blob keeps its original
+        # offset modulo 4 (the ARM9 rotates or faults on unaligned loads).
+        while len(out)%4!=a%4: out.append(0)
         mp[a]=len(out)
         if k in new:
             z=lzss3.entry(new[k]);assert lzss3.decompress(z)==new[k];out+=z
@@ -30,4 +33,5 @@ def repack(raw,new):
         v=int.from_bytes(raw[i:i+3],'big')
         if v in mp: out[i:i+3]=mp[v].to_bytes(3,'big')
     assert layout(bytes(out))[0]==[mp[a] for a in st]
+    assert all(mp[a]%4==a%4 for a in st)
     return bytes(out)

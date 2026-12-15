@@ -1,15 +1,30 @@
-Culdcept DS - Translation Addendum v1.1 (for the Culdcept DS Open Translation)
+Culdcept DS - Translation Addendum v1.2 (for the Culdcept DS Open Translation)
 =============================================================================
 
-WHAT'S NEW IN v1.1
+WHAT'S NEW IN v1.2
 ------------------
-* Fixed the crash after the first story battle. In v1.0 the game could freeze
-  or show garbled graphics after the battle with Zeneth, and the screens went
-  black when the next match loaded (red error on 3DS, black screen on R4).
-  Cause: v1.0's English map area names left most of the 18 map records
-  misaligned, so the game read wrong data for 7 of the maps, the second story
-  map included. The records are aligned again; nothing else changed.
-* Saves made with v1.0 (or with the original English patch) keep working.
+* Fixed the crash when looking at a card on the Prize screen after a match
+  (red "Data Abort" screen on 3DS / TWiLight Menu++, garbled sprite in
+  emulators). Cause: the English Book editor buttons made one sprite file
+  larger, which pushed the sprite data stored after it off its 4-byte
+  alignment. The card viewer reads that data in place for the "Illus."
+  plate. All repacked files now keep the original alignment of every part,
+  and the build checks it. Two other files with the same fault (one map
+  banner, the Gallery buttons) are fixed too.
+* More Japanese graphics translated:
+  - match banners: GOAL REACHED, OUT OF MAGIC, SUDDEN DEATH, FINISH and the
+    "LAST n ROUNDS" / "FINAL ROUNDS" countdown;
+  - the post-match Analysis tables (all three pages);
+  - the Cepter statistics tables (Item / Max / Avg / Min);
+  - the second Cepter info panel (Points / Title / Type / Games / Last).
+* Saves from v1.0, v1.1 and the original English patch keep working.
+* Thanks to semeion for the 3DS crash report and photos.
+
+v1.1
+----
+* Fixed the crash after the first story battle (freeze, garbled graphics or
+  black screens when the next match loaded). Cause: the English map area
+  names left most of the 18 map records misaligned.
 * Thanks to semeion, lagiacruss-art and Ein for the reports.
 
 This is an addendum to the existing English patch, "Culdcept DS Open
@@ -41,6 +56,8 @@ Manual
 Battle screen
 * The Command bar buttons are redrawn in English: Land / Info / Setup / Help /
   End, and Map / Suspend / Back where they appear.
+* Match banners: GOAL REACHED, OUT OF MAGIC, SUDDEN DEATH, FINISH and the
+  rounds-left countdown.
 * Map area names in Land info and the map view: Central, North, South, East,
   West, Outer and Inner instead of the Japanese names.
 * The Wi-Fi idle warning ("If there is no input by your next turn, the match
@@ -51,7 +68,8 @@ Menus and screens
   symbol and icon pages (no kana/kanji pages). Cepter names stay English-only.
 * Book editor side buttons: Creature / Item / Spell / All Cards / Catalog / Exit.
 * The "Rules" badge on the Book screens and the Rules screen panel.
-* Cepter info panel labels: Points / Title / Type / Games / Last.
+* Cepter info panel labels (both panels): Points / Title / Type / Games / Last.
+* Post-match Analysis tables and Cepter statistics tables.
 * Gallery unlock buttons: Opening, Story, Ending, Credits, Fire / Water /
   Earth / Wind Cards Complete, All Cards Complete.
 * Crests: the Japanese subtitle under each crest name is gone.
@@ -72,10 +90,14 @@ Text
 HOW TO PATCH
 ------------
 1. Patch a clean Japanese ROM with theli's English patch (#2579).
-2. Apply CuldceptDS_Addendum_v1.1.xdelta to that ROM with xdelta3,
+2. Apply CuldceptDS_Addendum_v1.2.xdelta to that English ROM with xdelta3,
    xdelta UI or Delta Patcher.
-   Already patched with v1.0? Apply CuldceptDS_Addendum_v1.0_to_v1.1.xdelta
-   to your v1.0 ROM instead (it must match the v1.0 hashes below).
+   Important: the input must be the English-patched ROM, not the Japanese
+   one. Applied to the Japanese ROM the result will not boot. Check the
+   hashes below if your patcher does not.
+   Already on v1.1? Apply CuldceptDS_Addendum_v1.1_to_v1.2.xdelta to your
+   v1.1 ROM. Already on v1.0? Apply CuldceptDS_Addendum_v1.0_to_v1.2.xdelta
+   to your v1.0 ROM.
 
 ROMs:
   Japanese (clean)   67,108,864 bytes  CRC32 A4F03D74
@@ -85,11 +107,15 @@ ROMs:
                      66,865,724 bytes  CRC32 2B23C97F
                      MD5  b25f48238c7378c5d7d24358be223c91
                      SHA1 2a948595b44e535a2eb12c5750e43c528708cd3c
-  Addendum v1.1 (result)
+  Addendum v1.2 (result)
+                     66,901,564 bytes  CRC32 19122678
+                     MD5  084c2fe97047df2ddd48c04d4318c650
+                     SHA1 eedc6caed38fc03bcc3b80732f73efb39d7b9151
+  Addendum v1.1 (input for the v1.1 upgrade patch only)
                      66,896,444 bytes  CRC32 BBA624EA
                      MD5  0a32baf68f6098b1b857801008556dd0
                      SHA1 93efbc4fd54670bc849bf12a9ebb1933ad5bdd1f
-  Addendum v1.0 (input for the upgrade patch only)
+  Addendum v1.0 (input for the v1.0 upgrade patch only)
                      66,896,444 bytes  CRC32 18E3B799
                      MD5  0624eac5604c54741cf7ad59bb820796
                      SHA1 70bf633e390465ac0f3448358cac957483cfd3aa
@@ -117,10 +143,13 @@ info; Wireless Play; Wi-Fi; Profile and name entry; Save; End), all manual
 pages, and the ending subtitles (timing and skip). The game data was also
 searched end to end, including nested and compressed files, for any remaining
 displayed Japanese.
-v1.1 was tested in DeSmuME from a fresh boot: story battle 1 won, results and
-card rewards, the world map, then story battle 2 (Kou-tetsu, mountain map) played
-and won, plus Free Play matches on Port Sneff, Karin Mountains, Goza Desert and
-Arena 1. A test on melonDS or hardware is still welcome.
+v1.2 was tested in DeSmuME from a fresh boot: story battles 1 and 2 played and
+won, the GOAL REACHED banner, the Analysis page, and the Prize screen with every
+reward card opened (card art, creature figure and "Illus." plate all correct, no
+bad sprite lookups). The same Prize-screen test reproduces the fault on v1.0 and
+v1.1 and is clean on the original English patch. The countdown and Sudden Death
+banners and the statistics tables were checked as images, not in a match.
+A test on 3DS, DSi, flashcart or melonDS is still welcome.
 
 CREDITS
 -------

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rebuild the v1.1 addendum ROM from this workspace.
+# Rebuild the v1.2 addendum ROM from this workspace.
 # Needs: python3 with pillow, numpy, unicorn; xdelta3.
 # Edit translation text in ../translation/ then run:  bash rebuild.sh
 set -e
@@ -22,11 +22,16 @@ python3 $T/ending_subs.py .
 python3 $T/area_names.py .
 python3 $T/wifi_warning.py .
 python3 $T/battle_buttons.py .
+# Post-match Analysis tables (125, 126) and announcement banners (539, 555-559)
+python3 $T/analysis_table.py .
+python3 $T/result_banners.py .
+# Statistics tables (109, 110), second Cepter panel (116), third Analysis page (127)
+python3 $T/stats_panels.py .
 # Manual pages, Cepter panel, Rules panel, ARM9 strings and text entries
 # (316 crests/books, 318, 319, 758 gallery via text_build.py) are
-# already in build/ (see docs/plan.md for the tools that made them).
-python3 $T/build_rom.py . culdcept_ds_v1.1.nds
-# Fail if any replaced entry has offset tables that lost their 4-byte alignment (v1.0 bug)
-python3 $T/check_align.py . culdcept_ds_v1.1.nds
-xdelta3 -e -9 -S none -f -s eng.nds culdcept_ds_v1.1.nds CuldceptDS_Addendum_v1.1.xdelta
-echo "done: CuldceptDS_Addendum_v1.1.xdelta"
+# already in build/ (see ../docs/plan.md for the tools that made them).
+python3 $T/build_rom.py . culdcept_ds_v1.2.nds
+# Fail if any replaced entry has offset tables that lost their 4-byte alignment (v1.0 and v1.1 bugs)
+python3 $T/check_align.py . culdcept_ds_v1.2.nds
+xdelta3 -e -9 -S none -f -s eng.nds culdcept_ds_v1.2.nds CuldceptDS_Addendum_v1.2.xdelta
+echo "done: CuldceptDS_Addendum_v1.2.xdelta"
