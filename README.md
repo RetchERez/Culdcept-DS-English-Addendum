@@ -2,6 +2,15 @@
 
 An addendum to theli's Culdcept DS Open Translation v1.0 (romhacking.net #2579). It translates the Japanese the original patch left behind and tidies text and alignment. All credit for the original translation goes to theli.
 
+## Download
+
+**[CuldceptDS_Addendum_v1.1.zip](release/CuldceptDS_Addendum_v1.1.zip)** (latest). It contains:
+- `CuldceptDS_Addendum_v1.1.xdelta`: apply to a ROM patched with theli's English patch.
+- `CuldceptDS_Addendum_v1.0_to_v1.1.xdelta`: apply to your v1.0 ROM.
+- `README.txt`: instructions and ROM hashes.
+
+Patch with xdelta UI, Delta Patcher or xdelta3. Saves carry over. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+
 ![Gameplay](release/gameplay.gif)
 
 ## v1.1
