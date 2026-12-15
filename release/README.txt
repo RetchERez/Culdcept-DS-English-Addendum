@@ -17,6 +17,8 @@ WHAT'S NEW IN v1.3
   - the post-match Analysis tables;
   - the Cepter statistics tables (Item / Max / Avg / Min);
   - the second Cepter info panel (Points / Title / Type / Games / Last).
+* The fix was confirmed on a 3DS (TWiLight Menu++) by the player who reported
+  the crash.
 * Saves from v1.0, v1.1 and the original English patch keep working.
 * Thanks to semeion for the 3DS crash report and photos.
 
@@ -98,6 +100,13 @@ HOW TO PATCH
    Already on v1.1? Apply CuldceptDS_Addendum_v1.1_to_v1.3.xdelta to your
    v1.1 ROM. Already on v1.0? Apply CuldceptDS_Addendum_v1.0_to_v1.3.xdelta
    to your v1.0 ROM.
+
+Freezes or white screen at launch? The patch was applied to the wrong input
+ROM (usually the clean Japanese ROM, or a different English build) with a
+patcher that does not check it. The full patch and the upgrade patches give
+the same file, byte for byte, when their inputs are right. Compare your input
+ROM with the hashes below, or patch with xdelta3 itself, which refuses a
+wrong input.
 
 ROMs:
   Japanese (clean)   67,108,864 bytes  CRC32 A4F03D74
