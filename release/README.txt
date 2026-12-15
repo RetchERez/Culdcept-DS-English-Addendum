@@ -149,8 +149,11 @@ screen with every reward card opened (card art, creature figure and "Illus."
 plate all correct, no bad sprite lookups); then both Cepter panels, both Record
 statistics pages, the Gallery, and a Free Play match with the round countdown
 and FINISH banners. The same Prize-screen test reproduces the fault on v1.0 and
-v1.1 and is clean on the original English patch. The OUT OF MAGIC and Sudden
-Death banners were checked as images only, not in a match.
+v1.1 and is clean on the original English patch.
+v1.2 changes 15 game files against v1.1 and no code. All 15 were seen drawn by
+the game itself. Four that normal play could not reach (OUT OF MAGIC, the two
+Sudden Death banners, and a multiplayer Book table) and one banner for a map
+not yet unlocked were shown by pointing the game at them in emulator memory.
 A test on 3DS, DSi, flashcart or melonDS is still welcome.
 
 CREDITS
