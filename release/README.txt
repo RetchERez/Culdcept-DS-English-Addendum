@@ -1,5 +1,16 @@
-Culdcept DS - Translation Addendum v1.0 (for the Culdcept DS Open Translation)
+Culdcept DS - Translation Addendum v1.1 (for the Culdcept DS Open Translation)
 =============================================================================
+
+WHAT'S NEW IN v1.1
+------------------
+* Fixed the crash after the first story battle. In v1.0 the game could freeze
+  or show garbled graphics after the battle with Zeneth, and the screens went
+  black when the next match loaded (red error on 3DS, black screen on R4).
+  Cause: v1.0's English map area names left most of the 18 map records
+  misaligned, so the game read wrong data for 7 of the maps, the second story
+  map included. The records are aligned again; nothing else changed.
+* Saves made with v1.0 (or with the original English patch) keep working.
+* Thanks to semeion, lagiacruss-art and Ein for the reports.
 
 This is an addendum to the existing English patch, "Culdcept DS Open
 Translation" v1.0 by theli (romhacking.net #2579). All credit for the original
@@ -31,7 +42,7 @@ Battle screen
 * The Command bar buttons are redrawn in English: Land / Info / Setup / Help /
   End, and Map / Suspend / Back where they appear.
 * Map area names in Land info and the map view: Central, North, South, East,
-  West, Outer and Inner instead of 中央エリア and the like.
+  West, Outer and Inner instead of the Japanese names.
 * The Wi-Fi idle warning ("If there is no input by your next turn, the match
   will be suspended.") was a Japanese image. It is now in English.
 
@@ -49,7 +60,8 @@ Menus and screens
 * Map info: "10 Cards" and "Set magic goal" instead of the run-together forms.
 * Save screen line: "Cepter NAME  Book NN  NN Types".
 * The "End" key on the name-entry keyboard.
-* The defeat screen no longer shows the Japanese 敗北 under "YOU LOST".
+* The defeat screen no longer shows the Japanese word for "defeat" under
+  "YOU LOST".
 
 Text
 * About 120 strings in the main program: ability labels, Cepter rank titles
@@ -60,8 +72,10 @@ Text
 HOW TO PATCH
 ------------
 1. Patch a clean Japanese ROM with theli's English patch (#2579).
-2. Apply CuldceptDS_Addendum_v1.0.xdelta to that ROM with xdelta3,
+2. Apply CuldceptDS_Addendum_v1.1.xdelta to that ROM with xdelta3,
    xdelta UI or Delta Patcher.
+   Already patched with v1.0? Apply CuldceptDS_Addendum_v1.0_to_v1.1.xdelta
+   to your v1.0 ROM instead (it must match the v1.0 hashes below).
 
 ROMs:
   Japanese (clean)   67,108,864 bytes  CRC32 A4F03D74
@@ -71,7 +85,11 @@ ROMs:
                      66,865,724 bytes  CRC32 2B23C97F
                      MD5  b25f48238c7378c5d7d24358be223c91
                      SHA1 2a948595b44e535a2eb12c5750e43c528708cd3c
-  Addendum v1.0 (result)
+  Addendum v1.1 (result)
+                     66,896,444 bytes  CRC32 BBA624EA
+                     MD5  0a32baf68f6098b1b857801008556dd0
+                     SHA1 93efbc4fd54670bc849bf12a9ebb1933ad5bdd1f
+  Addendum v1.0 (input for the upgrade patch only)
                      66,896,444 bytes  CRC32 18E3B799
                      MD5  0624eac5604c54741cf7ad59bb820796
                      SHA1 70bf633e390465ac0f3448358cac957483cfd3aa
@@ -98,8 +116,11 @@ Code, Rules, Record, Album, Crests, Gallery, Setup; Free Play setup and map
 info; Wireless Play; Wi-Fi; Profile and name entry; Save; End), all manual
 pages, and the ending subtitles (timing and skip). The game data was also
 searched end to end, including nested and compressed files, for any remaining
-displayed Japanese. A test on melonDS or
-hardware is still welcome.
+displayed Japanese.
+v1.1 was tested in DeSmuME from a fresh boot: story battle 1 won, results and
+card rewards, the world map, then story battle 2 (Kou-tetsu, mountain map) played
+and won, plus Free Play matches on Port Sneff, Karin Mountains, Goza Desert and
+Arena 1. A test on melonDS or hardware is still welcome.
 
 CREDITS
 -------

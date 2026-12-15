@@ -43,7 +43,12 @@ def build(w):
         assert culdcomp.decompress_entry(D,bytes(out[offs[2]:])+b'\0'*0)==new
         recs.append(bytes(out))
     out=bytearray(raw[:top[0]]);offs=[]
-    for r in recs: offs.append(len(out));out+=r
+    for r in recs:
+        # Each record starts with a u32 offset table that the game reads with plain 32-bit loads;
+        # the ARM9 rotates unaligned loads, so records must stay 4-byte aligned like the original.
+        while len(out)%4: out.append(0)
+        offs.append(len(out));out+=r
+    assert all(o%4==0 for o in offs)
     struct.pack_into('<%dI'%len(offs),out,0,*offs)
     assert not any(j.encode('cp932') in b''.join([culdcomp.decompress_entry(D,r[table(r)[2]:]) for r in recs]) for j in NAMES)
     return bytes(out),total
