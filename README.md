@@ -48,3 +48,7 @@ No ROM data is stored here. Rebuilding needs your own Japanese ROM and the origi
 
 - theli: Culdcept DS Open Translation v1.0, the English patch this addendum builds on.
 - Culdcept DS (c) 1997-2008 Omiya Soft / SEGA.
+
+---
+
+Unofficial fan project. Ownership, reuse and warranty: [legal notice](LEGAL.md)
